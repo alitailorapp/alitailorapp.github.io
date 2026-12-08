@@ -43,6 +43,12 @@
             text: "Good working. so easy ."
         },
         {
+            name: "M Ahsan Ayaz",
+            rating: 5,
+            date: "05 Dec 2026",
+            text: "so easy . good app 👍👍👍"
+        },
+        {
             name: "Imran Khan",
             rating: 5,
             date: "21 Sep 2026",
