@@ -38,6 +38,9 @@ node_modules/
 __pycache__/
 *.pyc
 
+# ── Local-only agent skills (never publish) ─────────────────────────
+.opencode/
+
 # ── Private working notes (public repo — never publish) ─────────────
 AGENTS.md
 
