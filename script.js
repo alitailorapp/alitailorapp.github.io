@@ -349,29 +349,109 @@
     play();
 })();
 
-/* ── Interactive feature cards (accordion) ─────────────────────────── */
+/* ── Feature cards: inline accordion on mobile, popup on desktop ───── */
 (function () {
     var toggles = document.querySelectorAll('.feature-card .card-toggle');
     if (!toggles.length) return;
 
-    function close(btn) {
-        btn.setAttribute('aria-expanded', 'false');
-        var panel = document.getElementById(btn.getAttribute('aria-controls'));
-        if (panel) { panel.hidden = true; }
+    var dialog = document.getElementById('featureDialog');
+    var dlgBody = document.getElementById('featureDialogBody');
+    var dlgTitle = document.getElementById('featureDialogTitle');
+    var dlgSub = document.getElementById('featureDialogSub');
+    var closeBtn = document.getElementById('featureDialogClose');
+    var smallScreen = window.matchMedia('(max-width: 900px)');
+    var activeToggle = null;
+    var hasDialog = dialog && dlgBody && typeof dialog.showModal === 'function';
+
+    function panelOf(btn) { return document.getElementById(btn.getAttribute('aria-controls')); }
+    function cardOf(btn) { return btn.closest ? btn.closest('.feature-card') : btn.parentNode; }
+
+    function collapseAll(except) {
+        Array.prototype.forEach.call(toggles, function (other) {
+            if (other === except) return;
+            other.setAttribute('aria-expanded', 'false');
+            other.removeAttribute('aria-haspopup');
+            var p = panelOf(other);
+            if (p) {
+                p.hidden = true;
+                if (p.parentNode !== cardOf(other)) cardOf(other).appendChild(p);
+            }
+        });
     }
-    function open(btn) {
+
+    function closeInline(btn) {
+        btn.setAttribute('aria-expanded', 'false');
+        var p = panelOf(btn);
+        if (p) p.hidden = true;
+    }
+
+    function openInline(btn) {
+        var p = panelOf(btn);
+        if (!p) return;
+        if (p.parentNode !== cardOf(btn)) cardOf(btn).appendChild(p);
         btn.setAttribute('aria-expanded', 'true');
-        var panel = document.getElementById(btn.getAttribute('aria-controls'));
-        if (panel) { panel.hidden = false; }
+        p.hidden = false;
+    }
+
+    function openModal(btn) {
+        var p = panelOf(btn);
+        if (!p) return;
+        var card = cardOf(btn);
+        activeToggle = btn;
+        var title = card.querySelector('.card-title');
+        var summary = card.querySelector('.card-summary');
+        if (dlgTitle && title) dlgTitle.textContent = title.textContent.trim();
+        if (dlgSub && summary) dlgSub.textContent = summary.textContent.trim();
+        dlgBody.appendChild(p);
+        p.hidden = false;
+        btn.setAttribute('aria-expanded', 'true');
+        btn.setAttribute('aria-haspopup', 'dialog');
+        document.body.classList.add('dialog-open');
+        dialog.showModal();
+        if (closeBtn) closeBtn.focus();
     }
 
     Array.prototype.forEach.call(toggles, function (btn) {
         btn.addEventListener('click', function () {
             var isOpen = btn.getAttribute('aria-expanded') === 'true';
-            Array.prototype.forEach.call(toggles, function (other) {
-                if (other !== btn) close(other);
-            });
-            if (isOpen) { close(btn); } else { open(btn); }
+            collapseAll(btn);
+            if (isOpen) {
+                if (dialog && dialog.open) dialog.close();
+                else closeInline(btn);
+                return;
+            }
+            if (hasDialog && !smallScreen.matches) openModal(btn);
+            else openInline(btn);
         });
     });
+
+    if (!hasDialog) return;
+
+    if (closeBtn) closeBtn.addEventListener('click', function () { dialog.close(); });
+    dialog.addEventListener('click', function (e) {
+        if (e.target === dialog) dialog.close();
+    });
+
+    dialog.addEventListener('close', function () {
+        document.body.classList.remove('dialog-open');
+        Array.prototype.forEach.call(toggles, function (btn) {
+            btn.setAttribute('aria-expanded', 'false');
+            btn.removeAttribute('aria-haspopup');
+            var p = panelOf(btn);
+            if (p) {
+                p.hidden = true;
+                if (p.parentNode === dlgBody) cardOf(btn).appendChild(p);
+            }
+        });
+        if (activeToggle) {
+            if (activeToggle.focus) activeToggle.focus({ preventScroll: true });
+            activeToggle = null;
+        }
+    });
+
+    function onViewportChange(e) {
+        if (e.matches && dialog.open) dialog.close();
+    }
+    if (smallScreen.addEventListener) smallScreen.addEventListener('change', onViewportChange);
+    else if (smallScreen.addListener) smallScreen.addListener(onViewportChange);
 })();
