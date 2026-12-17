@@ -79,10 +79,30 @@
     <section class="features">
         <h2>Main Features</h2>
         <div class="cards">
-            <div class="card">
-                <div class="icon">&#128083;</div>
-                <h3>Measurements</h3>
-                <p>Save every customer's measurements securely and view them whenever you need.</p>
+            <div class="card feature-card" data-feature="measurements">
+                <button type="button" class="card-toggle" aria-expanded="false" aria-controls="panel-measurements">
+                    <span class="card-head">
+                        <span class="icon">&#128083;</span>
+                        <span class="card-title">Measurements</span>
+                        <span class="card-chevron" aria-hidden="true">&#9662;</span>
+                    </span>
+                    <span class="card-summary">Save each customer's measurements, notes and stitching options in one place.</span>
+                </button>
+                <div class="feature-panel" id="panel-measurements" hidden>
+                    <figure class="feature-shot">
+                        <img src="main-features/customer-registration.jpg"
+                             alt="Ali Tailor customer registration screen showing Gents, Ladies and Pant Coat measurement tabs, stitching options and notes"
+                             width="810" height="4028" loading="lazy" decoding="async">
+                        <figcaption>Customer registration form — Gents, Ladies &amp; Pant Coat tabs</figcaption>
+                    </figure>
+                    <div class="feature-detail">
+                        <p>Record each customer's name and measurements in one place. The registration form has separate tabs for <strong>Gents</strong>, <strong>Ladies</strong> and <strong>Pant Coat</strong>, so the fields match the garment you are making.</p>
+                        <p>Choose extra stitching options, add notes, then tap <strong>Save</strong>. Records stay on your device, so your tailor shop measurements keep working offline.</p>
+                        <div class="feature-tags">
+                            <span>Gents</span><span>Ladies</span><span>Pant Coat</span><span>Offline</span>
+                        </div>
+                    </div>
+                </div>
             </div>
             <div class="card">
                 <div class="icon">&#128196;</div>

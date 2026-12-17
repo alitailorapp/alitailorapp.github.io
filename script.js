@@ -348,3 +348,30 @@
     show(0);
     play();
 })();
+
+/* ── Interactive feature cards (accordion) ─────────────────────────── */
+(function () {
+    var toggles = document.querySelectorAll('.feature-card .card-toggle');
+    if (!toggles.length) return;
+
+    function close(btn) {
+        btn.setAttribute('aria-expanded', 'false');
+        var panel = document.getElementById(btn.getAttribute('aria-controls'));
+        if (panel) { panel.hidden = true; }
+    }
+    function open(btn) {
+        btn.setAttribute('aria-expanded', 'true');
+        var panel = document.getElementById(btn.getAttribute('aria-controls'));
+        if (panel) { panel.hidden = false; }
+    }
+
+    Array.prototype.forEach.call(toggles, function (btn) {
+        btn.addEventListener('click', function () {
+            var isOpen = btn.getAttribute('aria-expanded') === 'true';
+            Array.prototype.forEach.call(toggles, function (other) {
+                if (other !== btn) close(other);
+            });
+            if (isOpen) { close(btn); } else { open(btn); }
+        });
+    });
+})();
