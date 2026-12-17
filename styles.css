@@ -351,6 +351,7 @@ a.link:hover { text-decoration: underline; }
     font: inherit; text-align: center; cursor: pointer;
     padding: 25px 20px;
     transition: transform .12s ease;
+    touch-action: manipulation;
     -webkit-tap-highlight-color: transparent;
 }
 .page-home .card-toggle:focus { outline: none; }
@@ -398,6 +399,68 @@ a.link:hover { text-decoration: underline; }
     background: var(--green);
     border: 2px solid rgba(255,255,255,.8);
     box-shadow: 3px 3px 8px rgba(120,110,130,.12);
+}
+/* ── Home-screen guide inside the Measurements panel ───────────────── */
+.page-home .home-guide {
+    margin-top: 24px; padding-top: 20px;
+    border-top: 2px solid var(--line);
+}
+.page-home .home-guide h4 {
+    font-size: 17px; font-weight: 700; text-align: center;
+    text-wrap: balance;
+}
+.page-home .home-shot-wrap {
+    position: relative; max-width: 280px; margin: 16px auto 12px;
+}
+.page-home .home-shot-wrap img {
+    display: block; width: 100%; height: auto;
+    border-radius: 22px;
+    border: 2px solid rgba(255,255,255,.85);
+    box-shadow: 5px 5px 12px rgba(120,110,130,.14);
+}
+/* Exact location of the Customer Registration card on the home screen */
+.page-home .home-highlight {
+    position: absolute;
+    left: 4.63%; top: 20.41%;
+    width: 43.52%; height: 14.27%;
+    box-sizing: border-box;
+    border: 3px solid var(--ink);
+    border-radius: 16px;
+    box-shadow: 0 0 0 3px var(--green), 0 5px 14px rgba(0,0,0,.22);
+    pointer-events: none;
+}
+.page-home .hl-icon {
+    position: absolute; top: -14px; left: -12px;
+    width: 34px; height: 34px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 17px; border-radius: 999px;
+    background: var(--coral);
+    border: 2px solid rgba(255,255,255,.9);
+    box-shadow: 3px 3px 8px rgba(120,110,130,.18);
+}
+.page-home .hl-badge {
+    position: absolute; bottom: -15px; left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    font-size: 12px; font-weight: 700;
+    padding: 5px 12px; border-radius: 999px;
+    background: var(--green); color: var(--ink);
+    border: 2px solid rgba(255,255,255,.9);
+    box-shadow: 3px 3px 8px rgba(120,110,130,.16);
+}
+.page-home .guide-intro { font-size: 14px; line-height: 1.65; margin-top: 20px; }
+.page-home .guide-steps { list-style: none; margin-top: 14px; }
+.page-home .guide-steps li {
+    display: flex; align-items: flex-start; gap: 10px;
+    font-size: 14px; line-height: 1.55; margin-top: 10px;
+}
+.page-home .step-num {
+    flex: 0 0 26px; width: 26px; height: 26px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 700; border-radius: 999px;
+    background: var(--green);
+    border: 2px solid rgba(255,255,255,.85);
+    box-shadow: 2px 2px 6px rgba(120,110,130,.14);
 }
 @media (prefers-reduced-motion: reduce) {
     .page-home .feature-panel { animation: none; }
