@@ -141,10 +141,61 @@
                     </div>
                 </div>
             </div>
-            <div class="card">
-                <div class="icon">&#128196;</div>
-                <h3>Orders</h3>
-                <p>Create orders and keep a complete record of all of them in one place.</p>
+            <div class="card feature-card" data-feature="orders">
+                <button type="button" class="card-toggle" aria-expanded="false" aria-controls="panel-orders">
+                    <span class="card-head">
+                        <span class="icon">&#128196;</span>
+                        <span class="card-title">Orders</span>
+                        <span class="card-chevron" aria-hidden="true">&#9662;</span>
+                    </span>
+                    <span class="card-summary">Create orders and keep a complete record of all of them in one place.</span>
+                </button>
+                <div class="feature-panel" id="panel-orders" hidden>
+                    <div class="home-guide">
+                        <h4>How to open the form</h4>
+                        <div class="phone-frame phone-frame-main">
+                            <div class="phone-screen">
+                                <div class="home-shot-wrap">
+                                    <img src="main-features/main-screen.jpg"
+                                         alt="Ali Tailor home screen with the New Order card highlighted — tap it to create a new order"
+                                         width="864" height="1968" loading="lazy" decoding="async">
+                                    <span class="home-highlight home-highlight--order" aria-hidden="true">
+                                        <span class="hl-icon">&#128196;</span>
+                                        <span class="hl-badge">Tap to Create Order</span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="guide-intro">Tap the highlighted <strong>New Order</strong> card on the home screen. The form opens with all the order details to fill in:</p>
+                        <ol class="guide-steps">
+                            <li><span class="step-num">1</span><span>Pick the <strong>customer</strong> from the list. If they are not listed yet, tap the &#128100; shortcut beside Save Order to register them — the new customer is selected in the form automatically.</span></li>
+                            <li><span class="step-num">2</span><span>Set the <strong>Order Date</strong> and <strong>Delivery Date</strong>.</span></li>
+                            <li><span class="step-num">3</span><span>Enter the <strong>Amount</strong>, <strong>Quantity</strong>, <strong>Advance</strong> and additional amount — the <strong>Total is calculated automatically</strong>.</span></li>
+                            <li><span class="step-num">4</span><span>Write a <strong>Description</strong>, then add a <strong>Cloth Photo</strong> and <strong>Design Photo</strong> from the camera or gallery.</span></li>
+                            <li><span class="step-num">5</span><span>Tap <strong>Save Order</strong> — the order is stored on your device.</span></li>
+                        </ol>
+                    </div>
+
+                    <figure class="feature-shot">
+                        <div class="phone-frame phone-frame-form">
+                            <div class="phone-screen" tabindex="0" role="region" aria-label="Scrollable new order form screenshot — scroll to see the full form">
+                                <img src="main-features/new-order.jpg"
+                                     alt="Ali Tailor new order form showing customer search, order and delivery dates, amount, quantity, advance, total, description, cloth and design photos and Save Order"
+                                     width="864" height="3164" loading="lazy" decoding="async">
+                            </div>
+                            <span class="phone-scroll-fade" aria-hidden="true"></span>
+                        </div>
+                        <figcaption>New order form — customer, dates, amounts and photos. <span class="scroll-tip">Scroll to see the full form ↓</span></figcaption>
+                    </figure>
+
+                    <div class="feature-detail">
+                        <p>Create an order for a saved customer. Pick the customer from the list, set the order and delivery dates, then enter the amount, quantity, advance and additional amount — the <strong>Total is calculated automatically</strong>.</p>
+                        <p>Add a description and attach cloth and design photos from the camera or gallery, then tap <strong>Save Order</strong>. If the customer is not in the list yet, the &#128100; shortcut beside Save Order opens customer registration first, and the new customer is selected in the order form automatically.</p>
+                        <div class="feature-tags">
+                            <span>Orders</span><span>Delivery Date</span><span>Auto Total</span><span>Photos</span><span>New Customer</span>
+                        </div>
+                    </div>
+                </div>
             </div>
             <div class="card">
                 <div class="icon">&#128179;</div>
@@ -201,7 +252,7 @@
 <dialog class="feature-dialog" id="featureDialog" aria-labelledby="featureDialogTitle">
     <div class="dlg-head">
         <div class="dlg-heading">
-            <span class="dlg-icon" aria-hidden="true">&#128083;</span>
+            <span class="dlg-icon" id="featureDialogIcon" aria-hidden="true">&#128083;</span>
             <div>
                 <h2 class="dlg-title" id="featureDialogTitle">Measurements</h2>
                 <p class="dlg-sub" id="featureDialogSub"></p>

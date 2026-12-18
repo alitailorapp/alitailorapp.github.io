@@ -473,6 +473,10 @@ a.link:hover { text-decoration: underline; }
     box-shadow: 0 0 0 3px var(--green), 0 5px 14px rgba(0,0,0,.22);
     pointer-events: none;
 }
+/* Exact location of the New Order card on the same home screen */
+.page-home .home-highlight--order {
+    top: 36.43%; height: 14.08%;
+}
 .page-home .hl-icon {
     position: absolute; top: -14px; left: -12px;
     width: 34px; height: 34px;

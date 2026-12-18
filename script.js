@@ -358,6 +358,7 @@
     var dlgBody = document.getElementById('featureDialogBody');
     var dlgTitle = document.getElementById('featureDialogTitle');
     var dlgSub = document.getElementById('featureDialogSub');
+    var dlgIcon = document.getElementById('featureDialogIcon');
     var closeBtn = document.getElementById('featureDialogClose');
     var smallScreen = window.matchMedia('(max-width: 900px)');
     var activeToggle = null;
@@ -400,8 +401,10 @@
         activeToggle = btn;
         var title = card.querySelector('.card-title');
         var summary = card.querySelector('.card-summary');
+        var icon = card.querySelector('.icon');
         if (dlgTitle && title) dlgTitle.textContent = title.textContent.trim();
         if (dlgSub && summary) dlgSub.textContent = summary.textContent.trim();
+        if (dlgIcon && icon) dlgIcon.textContent = icon.textContent.trim();
         dlgBody.appendChild(p);
         p.hidden = false;
         btn.setAttribute('aria-expanded', 'true');
