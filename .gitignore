@@ -55,6 +55,7 @@ screenshots/Meta_AI_*.jpg
 screenshots/*.jpg
 main-features/customer-registration.jpg
 main-features/new-order.jpg
+main-features/credit-list.jpg
 
 # ── SSH keys & credentials (never commit these) ─────────────────────
 .ssh/
