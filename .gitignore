@@ -50,6 +50,12 @@ palette-preview.html
 README.md
 screenshots/Meta_AI_*.jpg
 
+# Full-size original JPEGs kept locally for re-export; site serves optimized .webp
+# (main-features/main-screen.jpg stays tracked for og:image / twitter:image)
+screenshots/*.jpg
+main-features/customer-registration.jpg
+main-features/new-order.jpg
+
 # ── SSH keys & credentials (never commit these) ─────────────────────
 .ssh/
 id_rsa
