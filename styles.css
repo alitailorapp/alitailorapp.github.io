@@ -477,19 +477,16 @@ a.link:hover { text-decoration: underline; }
 .page-home .home-highlight--order {
     top: 36.43%; height: 14.08%;
 }
-/* Bottom Credit tab on the same home screen (bottom-aligned close-up frame) */
-.page-home .phone-frame-main--bottom .phone-screen { height: 160px; }
-.page-home .phone-frame-main--bottom .home-shot-wrap {
-    position: absolute; left: 0; right: 0; bottom: 0;
-}
+/* Full home screen so the bottom Credit tab is seen in context */
+.page-home .phone-frame-main--full .phone-screen { height: auto; }
 .page-home .home-highlight--credit {
     left: 24%; top: 90.5%;
     width: 26%; height: 9%;
 }
-.page-home .phone-frame-main--bottom .hl-badge {
+.page-home .phone-frame-main--full .hl-badge {
     bottom: auto; top: -30px;
 }
-.page-home .phone-frame-main--bottom .hl-icon { display: none; }
+.page-home .phone-frame-main--full .hl-icon { display: none; }
 .page-home .hl-icon {
     position: absolute; top: -14px; left: -12px;
     width: 34px; height: 34px;
