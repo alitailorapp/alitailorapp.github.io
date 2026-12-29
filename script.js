@@ -458,3 +458,88 @@
     if (smallScreen.addEventListener) smallScreen.addEventListener('change', onViewportChange);
     else if (smallScreen.addListener) smallScreen.addListener(onViewportChange);
 })();
+
+/* ── Lightweight app preview (Demo.html) ──────────────────────────── */
+(function () {
+    var tabsBox = document.getElementById('demoTabs');
+    var img = document.getElementById('demoImg');
+    var caption = document.getElementById('demoCaption');
+    if (!tabsBox || !img || !caption) return;
+
+    var screens = [
+        {
+            label: 'Home',
+            src: 'main-features/main-screen-compact.webp', w: 540, h: 820,
+            alt: 'Ali Tailor home screen',
+            text: 'The home screen: register a customer, start a new order, manage orders, or tap Credit, Dashboard and Settings at the bottom.'
+        },
+        {
+            label: 'Measurements',
+            src: 'main-features/customer-registration.webp', w: 540, h: 2686,
+            alt: 'Customer registration form with Gents, Ladies and Pant Coat tabs',
+            text: 'Gents, Ladies and Pant Coat tabs, measurements, extra stitching options and notes. Customer names and phone numbers are blurred in this preview.'
+        },
+        {
+            label: 'New Order',
+            src: 'main-features/new-order.webp', w: 540, h: 1978,
+            alt: 'New order form with customer, dates, amounts and photos',
+            text: 'Pick a customer, set order and delivery dates, enter amounts and quantity (Total is calculated automatically), add cloth and design photos, then Save Order.'
+        },
+        {
+            label: 'Credit',
+            src: 'main-features/credit-list.webp', w: 540, h: 2810,
+            alt: 'Credit List with saved credit records and Collect actions',
+            text: 'Saved credit entries with Call, WhatsApp, PDF and Collect actions. Tap Collect to move a credit to Collection List. Names and phone numbers are blurred.'
+        },
+        {
+            label: 'Order Tracking',
+            src: 'main-features/order-management.webp', w: 540, h: 576,
+            alt: 'Order Management with normal, yellow and red delivery alerts',
+            text: 'Pending, Working, Complete and Delivered tabs. Normal rows are on schedule, yellow marks a delivery about 2 days away and red marks an overdue order.'
+        },
+        {
+            label: 'Dashboard',
+            src: 'main-features/dashboard-summary.webp', w: 540, h: 1230,
+            alt: 'Dashboard summary with orders, customers, credit and collections',
+            text: 'Daily, Weekly, Monthly and Yearly summary of orders, new customers, credit and collections.'
+        }
+    ];
+    var current = 0;
+    var buttons = [];
+
+    screens.forEach(function (s, i) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'demo-tab';
+        b.textContent = s.label;
+        b.setAttribute('role', 'tab');
+        b.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
+        b.addEventListener('click', function () { show(i); });
+        tabsBox.appendChild(b);
+        buttons.push(b);
+    });
+
+    function show(i) {
+        current = (i + screens.length) % screens.length;
+        var s = screens[current];
+        img.src = s.src;
+        img.alt = s.alt;
+        img.width = s.w;
+        img.height = s.h;
+        caption.textContent = s.text;
+        buttons.forEach(function (b, k) {
+            b.setAttribute('aria-selected', k === current ? 'true' : 'false');
+        });
+    }
+
+    var prev = document.getElementById('demoPrev');
+    var next = document.getElementById('demoNext');
+    var stage = document.getElementById('demoStage');
+    if (prev) prev.addEventListener('click', function () { show(current - 1); });
+    if (next) next.addEventListener('click', function () { show(current + 1); });
+    if (stage) stage.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowLeft') { e.preventDefault(); show(current - 1); }
+        if (e.key === 'ArrowRight') { e.preventDefault(); show(current + 1); }
+    });
+    show(0);
+})();
