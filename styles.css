@@ -605,6 +605,35 @@ body.dialog-open { overflow: hidden; }
 .feature-dialog .home-guide h4 { text-align: left; font-size: 18px; }
 .feature-dialog .feature-shot { grid-area: shot; margin: 0; }
 .feature-dialog .feature-detail { grid-area: detail; }
+
+/* ── Two-screenshot panel (Backup & Summary) ──────────────────────── */
+.page-home .feature-panel--pair .dual-shots {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 16px;
+}
+.page-home .feature-panel--pair .dual-shots figure {
+    margin: 0; text-align: center;
+    flex: 0 0 210px; width: 210px; max-width: 100%;
+}
+.page-home .feature-panel--pair .dual-shots figcaption {
+    font-size: 12px; color: var(--muted); margin-top: 6px;
+}
+.page-home .phone-frame--pair { width: min(210px, 100%); margin: 12px auto 0; }
+.page-home .phone-frame--pair img { display: block; width: 100%; height: auto; }
+.page-home .phone-frame--pair .phone-screen {
+    height: 320px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+}
+.feature-dialog .dlg-body .feature-panel--pair {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas: "shots shots" "guide detail";
+    gap: 14px 28px;
+}
+.feature-dialog .dlg-body .feature-panel--pair .dual-shots { grid-area: shots; }
+.feature-dialog .dlg-body .feature-panel--pair .home-guide { margin-top: 0; }
+.feature-dialog .dlg-body .feature-panel--pair .home-guide h4 {
+    text-align: left; font-size: 16px;
+}
 .feature-dialog .phone-frame { margin: 10px auto; }
 .feature-dialog .phone-frame-form .phone-screen { height: 320px; }
 .feature-dialog .guide-steps li { margin-top: 8px; font-size: 13.5px; line-height: 1.48; }

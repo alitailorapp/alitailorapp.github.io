@@ -56,6 +56,9 @@ screenshots/*.jpg
 main-features/customer-registration.jpg
 main-features/new-order.jpg
 main-features/credit-list.jpg
+main-features/dashboard-summary.jpg
+main-features/backup-settings.jpg
+main-features/Screenshot_20261229-141416.jpg
 
 # ── SSH keys & credentials (never commit these) ─────────────────────
 .ssh/
