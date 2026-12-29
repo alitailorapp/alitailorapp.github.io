@@ -618,7 +618,14 @@ body.dialog-open { overflow: hidden; }
     font-size: 12px; color: var(--muted); margin-top: 6px;
 }
 .page-home .phone-frame--pair { width: min(210px, 100%); margin: 12px auto 0; }
-.page-home .phone-frame--pair img { display: block; width: 100%; height: auto; }
+.page-home .phone-frame--pair img,
+.page-home .phone-frame--short img { display: block; width: 100%; height: auto; }
+.page-home .phone-frame--short .phone-screen { height: auto; }
+/* Exact location of the Order Management card on the compact home screen */
+.page-home .home-highlight--order-management {
+    left: 51.85%; top: 56.46%;
+    width: 43.52%; height: 19.39%;
+}
 .page-home .phone-frame--pair .phone-screen {
     height: 320px;
     overflow-y: auto;
